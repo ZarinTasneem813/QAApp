@@ -1,0 +1,15 @@
+﻿@model QAApp.Models.Question
+
+<h2>Ask Question</h2>
+
+<form method="post">
+
+	<input asp-for="Title" placeholder="Title" />
+
+<textarea asp-for="Description"></textarea>
+
+	<input asp-for="UserName" placeholder="Your Name" />
+
+	<button type="submit">Post Question</button>
+
+</form>

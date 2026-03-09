@@ -1,0 +1,18 @@
+﻿@model IEnumerable<QAApp.Models.Question>
+
+<h2>Questions</h2>
+
+<a href="/Questions/Create">Ask Question</a>
+
+@foreach (var q in Model)
+{
+    <div>
+
+        <h3>@q.Title</h3>
+
+        <p>@q.Description</p>
+
+        <a href="/Questions/Delete/@q.Id">Delete</a>
+
+    </div>
+}

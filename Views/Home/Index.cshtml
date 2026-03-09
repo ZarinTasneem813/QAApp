@@ -1,0 +1,90 @@
+﻿@model IEnumerable<QAApp.Models.Question>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-4">
+
+	<div class="d-flex justify-content-between align-items-center mb-4">
+
+		<h2>Q&A Application</h2>
+
+		<a class="btn btn-success" href="/Questions/Create">
+			Ask Question
+		</a>
+
+	</div>
+
+	<div class="card mb-3">
+
+		<div class="card-body text-center">
+
+			<h5>Total Questions</h5>
+
+			<h2>@ViewBag.TotalQuestions</h2>
+
+		</div>
+
+	</div>
+
+	@foreach (var q in Model)
+	{
+
+		<div class="card mb-3 shadow-sm">
+
+			<div class="card-body">
+
+				<h4 class="card-title">
+
+					<a href="/Questions/Details/@q.Id">
+						@q.Title
+					</a>
+
+				</h4>
+
+				<p class="card-text">
+
+					@q.Description
+
+				</p>
+
+				<div class="d-flex justify-content-between">
+
+					<span class="text-muted">
+
+						Asked by @q.UserName
+
+					</span>
+
+					<span class="text-muted">
+
+						@q.CreatedDate.ToShortDateString()
+
+					</span>
+
+				</div>
+
+				<div class="mt-3">
+
+					<a class="btn btn-sm btn-outline-primary"
+					   href="/Questions/Details/@q.Id">
+
+						View Answers
+
+					</a>
+
+					<a class="btn btn-sm btn-outline-danger"
+					   href="/Questions/Delete/@q.Id">
+
+						Delete
+
+					</a>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	}
+
+</div>
